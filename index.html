@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellness AI – Your Health Buddy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f7f8fc;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      background: #2575fc;
+      border-radius: 10px;
+    }
+    footer {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+    .about {
+      background: white;
+      padding: 30px;
+      max-width: 600px;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .about h2 {
+      color: #2575fc;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .about p {
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Wellness AI – Your Health Buddy</header>
+
+  <div class="container" id="main">
+    <h2>Start Your Wellness Check</h2>
+    <p>Answer a few questions and get a personalized diet and workout plan.</p>
+    <button onclick="startQuiz()">Start Wellness Check</button>
+  </div>
+
+  <div class="about">
+    <h2>About the Founder</h2>
+    <p>
+      This wellness platform is created and led by 
+      <strong style="color:#6a11cb;">Swashree Samikshya</strong>, 
+      CEO & Co-Founder, with the vision of making nutrition and fitness simple, accessible, 
+      and effective for everyone.
+    </p>
+  </div>
+
+  <footer>
+    © 2025 | CEO & Co-Founder: <strong>Swashree Samikshya</strong>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: "What is your age group?",
+        options: ["Under 18", "18-30", "31-50", "51+"]
+      },
+      {
+        q: "What is your health goal?",
+        options: ["Weight Loss", "Muscle Gain", "General Fitness", "Diabetes Management"]
+      },
+      {
+        q: "How active are you?",
+        options: ["Sedentary", "Lightly Active", "Moderately Active", "Highly Active"]
+      }
+    ];
+
+    let current = 0;
+    let answers = [];
+
+    function startQuiz() {
+      const main = document.getElementById('main');
+      main.innerHTML = `
+        <div class="question">
+          <h2>${questions[current].q}</h2>
+          <div class="options">
+            ${questions[current].options.map((opt, i) =>
+              `<button onclick="selectOption(${i})">${opt}</button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOption(index) {
+      answers.push(questions[current].options[index]);
+      current++;
+      const main = document.getElementById('main');
+
+      if (current < questions.length) {
+        main.innerHTML = `
+          <div class="question">
+            <h2>${questions[current].q}</h2>
+            <div class="options">
+              ${questions[current].options.map((opt, i) =>
+                `<button onclick="selectOption(${i})">${opt}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        generatePlan();
+      }
+    }
+
+    function generatePlan() {
+      const main = document.getElementById('main');
+      const age = answers[0];
+      const goal = answers[1];
+
+      let diet = "";
+      let workout = "";
+
+      if (goal === "Diabetes Management") {
+        diet = `
+          <ul>
+            <li>Oats or ragi porridge for breakfast</li>
+            <li>Grilled chicken or paneer with salad for lunch</li>
+            <li>Mixed vegetable soup for dinner</li>
+            <li>Snacks: Nuts, seeds, green tea</li>
+          </ul>
+        `;
+        workout = `
+          <ul>
+            <li>Daily 30-minute walk</li>
+            <li>Light yoga for stress management</li>
+            <li>Breathing exercises</li>
+          </ul>
+        `;
+      } else if (goal === "Weight Loss") {
+        diet = `
+          <ul>
+            <li>High-protein breakfast (eggs, sprouts)</li>
+            <li>Lean meats or lentils for lunch</li>
+            <li>Low-carb light dinner</li>
+            <li>Plenty of water and green tea</li>
+          </ul>
+        `;
+        workout = `
+          <ul>
+            <li>HIIT 3x a week</li>
+            <li>15k steps daily</li>
+            <li>Core and mobility exercises</li>
+          </ul>
+        `;
+      } else if (goal === "Muscle Gain") {
+        diet = `
+          <ul>
+            <li>Protein shakes and eggs for breakfast</li>
+            <li>Chicken, fish, or tofu for lunch</li>
+            <li>Brown rice and veggies for dinner</li>
+            <li>Healthy snacks: nuts, yogurt, smoothies</li>
+          </ul>
+        `;
+        workout = `
+          <ul>
+            <li>Strength training 4-5x a week</li>
+            <li>Progressive overload exercises</li>
+            <li>Stretching and mobility</li>
+          </ul>
+        `;
+      } else {
+        diet = `
+          <ul>
+            <li>Balanced diet with fruits, veggies, proteins, and whole grains</li>
+            <li>Plenty of water</li>
+            <li>Healthy snacks instead of junk food</li>
+          </ul>
+        `;
+        workout = `
+          <ul>
+            <li>30 minutes brisk walk daily</li>
+            <li>Basic strength exercises twice a week</li>
+            <li>Weekly yoga or meditation</li>
+          </ul>
+        `;
+      }
+
+      main.innerHTML = `
+        <h2>Your Personalized Plan</h2>
+        <h3>Diet Plan</h3>
+        ${diet}
+        <h3>Workout Plan</h3>
+        ${workout}
+        <button onclick="location.reload()">Restart Wellness Check</button>
+      `;
+    }
+  </script>
+
+</body>
+</html>
